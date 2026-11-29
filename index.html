@@ -18,43 +18,5 @@
   <noscript>Enable JavaScript to see the page list.</noscript>
 
   <script src="./pages.js"></script>
-  <script>
-    const list = document.getElementById('page-list');
-    const status = document.getElementById('status');
-
-    try {
-      if (!Array.isArray(window.pages) || window.pages.some(page => typeof page !== 'string')) {
-        throw new Error('pages.js must define window.pages as an array of filenames.');
-      }
-
-      const items = document.createDocumentFragment();
-      const seen = new Set();
-      const folder = new URL('./', window.location.href);
-      for (const page of window.pages) {
-        const url = new URL(page, folder);
-        // Keep links within this project and exclude the index page.
-        if (url.protocol !== folder.protocol || url.host !== folder.host
-            || !url.pathname.startsWith(folder.pathname)
-            || !/\.html?$/i.test(url.pathname)
-            || url.pathname === window.location.pathname
-            || url.pathname === new URL('index.html', folder).pathname
-            || seen.has(url.href)) continue;
-        seen.add(url.href);
-        const item = document.createElement('li');
-        const link = document.createElement('a');
-        link.href = url.href;
-        link.textContent = decodeURIComponent(url.pathname.split('/').pop());
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        item.appendChild(link);
-        items.appendChild(item);
-      }
-      list.replaceChildren(items);
-      status.textContent = seen.size ? '' : 'No HTML pages listed yet.';
-    } catch (error) {
-      status.textContent = 'Unable to load the page list. Check that pages.js is alongside index.html and contains a valid window.pages array.';
-      console.error(error);
-    }
-  </script>
 </body>
 </html>
